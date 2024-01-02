@@ -1,0 +1,29 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.421
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TractorControl", "TractorControl.csproj", "{B8DB385A-C2C0-4EB8-8FD7-9AD32F762FDA}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "Setup", "..\Setup\Setup.vdproj", "{13A20D0F-CB7E-4CBF-A2A6-91F28659C6C1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B8DB385A-C2C0-4EB8-8FD7-9AD32F762FDA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B8DB385A-C2C0-4EB8-8FD7-9AD32F762FDA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B8DB385A-C2C0-4EB8-8FD7-9AD32F762FDA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B8DB385A-C2C0-4EB8-8FD7-9AD32F762FDA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{13A20D0F-CB7E-4CBF-A2A6-91F28659C6C1}.Debug|Any CPU.ActiveCfg = Debug
+		{13A20D0F-CB7E-4CBF-A2A6-91F28659C6C1}.Release|Any CPU.ActiveCfg = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FDA10069-C5DE-4385-B02C-1743BAF65E41}
+	EndGlobalSection
+EndGlobal

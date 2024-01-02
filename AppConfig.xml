@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<appSettings>
+	<add key="Key0" value="0" />
+	<add key="Key1" value="1" />
+	<add key="Key2" value="2" />
+	<ports>
+		<add key="SerialPortLoadCell1" value="COM1" />
+		<add key="SerialPortLoadCell2" value="COM3" />
+		<add key="SerialPortTractor" value="COM2" />
+	</ports>
+</appSettings>
+
