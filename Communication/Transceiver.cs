@@ -40,10 +40,7 @@ namespace TractorControl.Communication
 		//public Action action;
 		
 		public event Action<string> RawMessage;
-
-	
 		public event Action<int, string> CurrentMessage; 
-		
 		public event Action<string> DebugMessage;
 
 		int mPollIndex = 0;
@@ -320,7 +317,7 @@ namespace TractorControl.Communication
 				}
 
 
-				catch (Exception ex)
+				catch (Exception)
 				{
 					mLastError = "Failed during Read of COM port!";
 					//    throw new Exception(mLastError, ex);

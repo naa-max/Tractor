@@ -7,15 +7,11 @@ using System.Text;
 using System.ComponentModel;
 
 using System.Net;
-using System.Net.Sockets;
 namespace TractorControl.Communication
 {
 
     public class UPDReader : TractorControl.Diverse.AsyncUtils.AsyncOperation
     {
-        public event Action<string> UDPMessage;
-        string mFrontTractorIPaddress = "192.168.0.50";
-        string mRearTractorIPaddress = "";
         int UDP_PORT = 11000;
         Socket mSocket;
         public UPDReader(ISynchronizeInvoke isi)

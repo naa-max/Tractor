@@ -14,7 +14,7 @@ namespace TractorControl
         // Variables to hold the state of the system
         // Used to add to the log
         CrawlerState mState;
-        string mCrawlerLogsDirectory = @"C:\KTN\TractorLogs";
+        string mCrawlerLogsDirectory = @"C:\Rosen\TractorLogs";
 
         public const string mCurrentLabel = "CURRENT";
         public const string mActualRPMLabel = "RPM";
@@ -116,7 +116,7 @@ namespace TractorControl
 
                 if (IncludeDate)
                 {
-                    sWriter.WriteLine(nn.ToShortDateString() + "," + nn.ToString("HH:mm:ss.fff") + "," + value);
+                    sWriter.WriteLine(nn.ToString("yyyy-MM-dd HH:mm:ss.fff") + "," + value);
                 }
                 else
                 {
@@ -167,11 +167,11 @@ namespace TractorControl
                 nn.ToLocalTime();
                 if (IncludeDate)
                 {
-                    sWriter.WriteLine(nn.ToShortDateString() + "," + nn.ToString("HH:mm:ss.FFF") + "," + logItem);
+                    sWriter.WriteLine(nn.ToString("yyyy-MM-dd HH:mm:ss.fff") + "," + logItem);
                 }
                 else
                 {
-                    sWriter.WriteLine(nn.ToString("HH:mm:ss.FFF") + "," + logItem);
+                    sWriter.WriteLine(nn.ToString("HH:mm:ss.fff") + "," + logItem);
                 }
                 sWriter.Close();
             }
@@ -235,11 +235,11 @@ namespace TractorControl
                 nn.ToLocalTime();
                 if (IncludeDate)
                 {
-                    sWriter.WriteLine(nn.ToShortDateString() + "," + nn.ToString("HH:mm:ss.FFF") + "," + logItem);
+                    sWriter.WriteLine(nn.ToString("yyyy-MM-dd HH:mm:ss.fff") + "," + logItem);
                 }
                 else
                 {
-                    sWriter.WriteLine(nn.ToString("HH:mm:ss.FFF") + "," + logItem);
+                    sWriter.WriteLine(nn.ToString("HH:mm:ss.fff") + "," + logItem);
                 }
                 sWriter.Close();
             }
