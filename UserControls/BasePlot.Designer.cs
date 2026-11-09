@@ -86,22 +86,24 @@
             // 
             // Span
             // 
+            this.Span.AutoSize = true;
             this.Span.Font = new System.Drawing.Font("Calibri", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Span.Location = new System.Drawing.Point(162, 0);
             this.Span.Margin = new System.Windows.Forms.Padding(0);
             this.Span.Maximum = new decimal(new int[] {
-            360,
+            36000,
             0,
             0,
             0});
             this.Span.Name = "Span";
-            this.Span.Size = new System.Drawing.Size(66, 29);
+            this.Span.Size = new System.Drawing.Size(79, 29);
             this.Span.TabIndex = 1;
             this.Span.Value = new decimal(new int[] {
             20,
             0,
             0,
             0});
+            this.Span.ValueChanged += new System.EventHandler(this.WindowSize_ValueChanged);
             // 
             // BasePlot
             // 

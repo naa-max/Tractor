@@ -1,4 +1,5 @@
-﻿using ScottPlot;
+﻿using OpenTK.Audio.OpenAL;
+using ScottPlot;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -29,7 +30,6 @@ namespace TractorControl.UserControls
         {
             InitializeComponent();
             InitPlot();
-           
         }
         public void PlotTitle(string title)
         {
@@ -74,7 +74,7 @@ namespace TractorControl.UserControls
         //    xx.LegendText = channelId;
         //    xx.ManageAxisLimits = false;
         //}
-        public void AddChannel(string ch, string channelId)
+        public void AddChannel(string ch, string channelId, string yAxisLabel, ScottPlot.Color col, bool rightAxis=false)
         {
             //var yAxisLoadCell = formsPlot1.Plot.Axes.AddLeftAxis();
             //yAxisLoadCell.LabelText = "Loadcell (kg)";
@@ -84,10 +84,23 @@ namespace TractorControl.UserControls
 
 
             ScottPlot.Plottables.DataLogger xx = keyValuePairs[ch];
+            xx.Color = col;
+            if (rightAxis)
+            {
+                xx.Axes.YAxis = formsPlot1.Plot.Axes.Right;
+                formsPlot1.Plot.Axes.Right.Label.Text = yAxisLabel;
+            }
+            else
+            {
+                xx.Axes.YAxis = formsPlot1.Plot.Axes.Left;
+
+                // Set the label for the left Y-axis
+                formsPlot1.Plot.Axes.Left.Label.Text = yAxisLabel;
+            }
+
             xx.LegendText = channelId;
             channelLegendskeyValuePairs.Add(ch, xx.LegendText);
             xx.ManageAxisLimits = false;
-
         }
         public void SaveDataToFile(string logBaseName)
         {
@@ -148,7 +161,17 @@ namespace TractorControl.UserControls
             // This is the ONLY place X-limits change:
             formsPlot1.Plot.Axes.SetLimitsX(xLeft, xRightOADate);
         }
-
+        public void SetSpanSeconds(int sec)
+        {
+            if (sec < Span.Maximum)
+            {
+                windowSeconds = sec;
+                Span.Value = (decimal)windowSeconds;
+                DateTime now = DateTime.Now;
+                lastXOADate = now.ToOADate();
+                UpdatePlot();
+            }
+        }
         public void StartUpdating()
         {
             // Just for debugging - 
@@ -171,6 +194,7 @@ namespace TractorControl.UserControls
                     // plt.XLabel("Time");
                     plt.YLabel("Default y-axis label");
                     plt.Axes.Left.Label.FontSize = 8;
+                    plt.Axes.Right.Label.FontSize = 8;
                     // plt.Axes.Left.Label.Alignment = ScottPlot.Alignment.UpperLeft;
 
                     //plt.ShowLegend(ScottPlot.Edge.Right); // Outside plot area
@@ -196,19 +220,13 @@ namespace TractorControl.UserControls
                 }
             }
         }
-        //public void AddXY(int channel, double value)
-        //{
-        //    DateTime now = DateTime.Now;
-        //    lastXOADate = now.ToOADate();
-        //    if (keyValuePairs.ContainsKey(channel))
-        //    {
-        //        // Add point with true time on X
-
-        //        keyValuePairs[channel].Add(lastXOADate, value);
-        //    }
-        //}
         public void AddXY(string channel, double value)
         {
+            if (this.InvokeRequired)
+            {
+                this.BeginInvoke(new Action(() => AddXY(channel, value)));
+                return;
+            }
             DateTime now = DateTime.Now;
             lastXOADate = now.ToOADate();
             if (keyValuePairs.ContainsKey(channel))
@@ -247,6 +265,16 @@ namespace TractorControl.UserControls
 
             }
 
+
+        }
+        private void WindowSize_ValueChanged(object sender, EventArgs e)
+        {
+
+            windowSeconds = (double)Span.Value;
+            if (!double.IsNaN(lastXOADate))
+                SetLiveWindow(lastXOADate);
+            //   if (checkUpdate.Checked)
+            formsPlot1.Refresh();
 
         }
         private void timer1_Tick(object sender, EventArgs e)

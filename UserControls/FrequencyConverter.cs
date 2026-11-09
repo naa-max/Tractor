@@ -22,8 +22,10 @@ namespace TractorControl.UserControls
             InitializeComponent();
 
             outerTable = new TableLayoutPanel();
+            outerTable.CellBorderStyle = TableLayoutPanelCellBorderStyle.Single;
             headerLabel = new Label();
             innerTable = new TableLayoutPanel();
+            innerTable.CellBorderStyle = TableLayoutPanelCellBorderStyle.None;
 
             SuspendLayout();
 
@@ -42,6 +44,7 @@ namespace TractorControl.UserControls
             headerLabel.Text = "VFD";
             headerLabel.TextAlign = ContentAlignment.MiddleCenter;
             headerLabel.Font = new Font(Font.FontFamily, 12.0f, FontStyle.Bold);
+            headerLabel.Margin = new Padding(0);
             headerLabel.BackColor = Color.SteelBlue;
             headerLabel.ForeColor = Color.White;
 

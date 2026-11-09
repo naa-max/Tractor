@@ -19,8 +19,10 @@ namespace TractorControl.UserControls
         {
             InitializeComponent();
             outerTable = new TableLayoutPanel();
+            outerTable.CellBorderStyle = TableLayoutPanelCellBorderStyle.Single;
             headerLabel = new Label();
             innerTable = new TableLayoutPanel();
+            innerTable.CellBorderStyle = TableLayoutPanelCellBorderStyle.None;
 
             SuspendLayout();
 
@@ -39,6 +41,7 @@ namespace TractorControl.UserControls
             headerLabel.Text = "Load cell";
             headerLabel.TextAlign = ContentAlignment.MiddleCenter;
             headerLabel.Font = new Font(Font.FontFamily, 12.0f, FontStyle.Bold);
+            headerLabel.Margin = new Padding(0);
             headerLabel.BackColor = Color.SteelBlue;
             headerLabel.ForeColor = Color.White;
 
@@ -84,15 +87,15 @@ namespace TractorControl.UserControls
             innerTable.Controls.Add(lc1, 1, rowCount++);
             innerTable.Controls.Add(lc2, 1, rowCount++);
 
-            SetLoadCell_1("999.1");
-            SetLoadCell_2("505.2");
+            SetLoadCell_1("999.1", true);
+            SetLoadCell_2("5.2", false);
 
             outerTable.Controls.Add(headerLabel, 0, 0);
             outerTable.Controls.Add(innerTable, 0, 1);
             Controls.Add(outerTable);
             ResumeLayout(false);
         }
-        public void SetLoadCell_1(string val)
+        public void SetLoadCell_1(string val, bool aboveLimit)
         {
             if (!innerTable.IsHandleCreated)
             {
@@ -100,12 +103,21 @@ namespace TractorControl.UserControls
             }
             if (innerTable.InvokeRequired)
             {
-                innerTable.BeginInvoke(new Action(() => SetLoadCell_1(val)));
+                innerTable.BeginInvoke(new Action(() => SetLoadCell_1(val, aboveLimit)));
                 return;
             }
             SetCellText(0, 1, val);
+            if (aboveLimit)
+            {
+                SetCellBackground(0, 1, Color.Red);
+            }
+            else
+            {
+                SetCellBackground(0, 1, Color.Transparent);
+            }
+
         }
-        public void SetLoadCell_2(string val)
+        public void SetLoadCell_2(string val, bool aboveLimit)
         {
             if (!innerTable.IsHandleCreated)
             {
@@ -113,12 +125,32 @@ namespace TractorControl.UserControls
             }
             if (innerTable.InvokeRequired)
             {
-                innerTable.BeginInvoke(new Action(() => SetLoadCell_2(val)));
+                innerTable.BeginInvoke(new Action(() => SetLoadCell_2(val, aboveLimit)));
                 return;
             }
             SetCellText(1, 1, val);
+            if (aboveLimit)
+            {
+                SetCellBackground(1, 1, Color.Red);
+            }
+            else
+            {
+                SetCellBackground(1, 1, Color.Transparent);
+            }
         }
         public void SetCellText(int row, int col, string text)
+        {
+            if (row < 0 || row > 2 || col < 0 || col > 1)
+            {
+                return;
+            }
+            var control = innerTable.GetControlFromPosition(col, row) as Label;
+            if (control != null)
+            {
+                control.Text = text;
+            }
+        }
+        public void SetCellBackground(int row, int col, Color color)
         {
             if (row < 0 || row > 2 || col < 0 || col > 1)
             {
@@ -128,7 +160,7 @@ namespace TractorControl.UserControls
             var control = innerTable.GetControlFromPosition(col, row) as Label;
             if (control != null)
             {
-                control.Text = text;
+                control.BackColor = color;
             }
         }
     }

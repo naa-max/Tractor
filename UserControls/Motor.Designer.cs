@@ -29,15 +29,15 @@
         private void InitializeComponent()
         {
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            this.progressBarFrequency = new DevComponents.DotNetBar.Controls.ProgressBarX();
+            this.progressBarValve = new DevComponents.DotNetBar.Controls.ProgressBarX();
             this.buttonClearFaults = new System.Windows.Forms.Button();
             this.buttonMotorOn = new System.Windows.Forms.Button();
             this.buttonValveOpen = new System.Windows.Forms.Button();
             this.buttonFrequency = new System.Windows.Forms.Button();
-            this.numericUpDown1 = new System.Windows.Forms.NumericUpDown();
             this.buttonMotorOff = new System.Windows.Forms.Button();
-            this.progressBarValve = new DevComponents.DotNetBar.Controls.ProgressBarX();
+            this.numericUpDown1 = new System.Windows.Forms.NumericUpDown();
             this.numericUpDown2 = new System.Windows.Forms.NumericUpDown();
-            this.progressBarFrequency = new DevComponents.DotNetBar.Controls.ProgressBarX();
             this.tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).BeginInit();
@@ -68,6 +68,40 @@
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.tableLayoutPanel1.Size = new System.Drawing.Size(387, 347);
             this.tableLayoutPanel1.TabIndex = 0;
+            // 
+            // progressBarFrequency
+            // 
+            // 
+            // 
+            // 
+            this.progressBarFrequency.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square;
+            this.progressBarFrequency.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.progressBarFrequency.Enabled = false;
+            this.progressBarFrequency.Location = new System.Drawing.Point(131, 233);
+            this.progressBarFrequency.Name = "progressBarFrequency";
+            this.progressBarFrequency.Size = new System.Drawing.Size(123, 111);
+            this.progressBarFrequency.TabIndex = 27;
+            this.progressBarFrequency.TabStop = false;
+            this.progressBarFrequency.Text = "23%";
+            this.progressBarFrequency.TextVisible = true;
+            this.progressBarFrequency.Value = 23;
+            // 
+            // progressBarValve
+            // 
+            // 
+            // 
+            // 
+            this.progressBarValve.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square;
+            this.progressBarValve.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.progressBarValve.Enabled = false;
+            this.progressBarValve.Location = new System.Drawing.Point(131, 118);
+            this.progressBarValve.Name = "progressBarValve";
+            this.progressBarValve.Size = new System.Drawing.Size(123, 109);
+            this.progressBarValve.TabIndex = 26;
+            this.progressBarValve.TabStop = false;
+            this.progressBarValve.Text = "23%";
+            this.progressBarValve.TextVisible = true;
+            this.progressBarValve.Value = 23;
             // 
             // buttonClearFaults
             // 
@@ -121,17 +155,6 @@
             this.buttonFrequency.UseVisualStyleBackColor = true;
             this.buttonFrequency.Click += new System.EventHandler(this.buttonFrequency_Click);
             // 
-            // numericUpDown1
-            // 
-            this.numericUpDown1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.numericUpDown1.Location = new System.Drawing.Point(265, 159);
-            this.numericUpDown1.Margin = new System.Windows.Forms.Padding(8);
-            this.numericUpDown1.Name = "numericUpDown1";
-            this.numericUpDown1.Size = new System.Drawing.Size(114, 26);
-            this.numericUpDown1.TabIndex = 4;
-            this.numericUpDown1.TabStop = false;
-            this.numericUpDown1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
             // buttonMotorOff
             // 
             this.buttonMotorOff.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -145,22 +168,16 @@
             this.buttonMotorOff.UseVisualStyleBackColor = true;
             this.buttonMotorOff.Click += new System.EventHandler(this.buttonMotorOff_Click);
             // 
-            // progressBarValve
+            // numericUpDown1
             // 
-            // 
-            // 
-            // 
-            this.progressBarValve.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            this.progressBarValve.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.progressBarValve.Enabled = false;
-            this.progressBarValve.Location = new System.Drawing.Point(131, 118);
-            this.progressBarValve.Name = "progressBarValve";
-            this.progressBarValve.Size = new System.Drawing.Size(123, 109);
-            this.progressBarValve.TabIndex = 26;
-            this.progressBarValve.TabStop = false;
-            this.progressBarValve.Text = "23%";
-            this.progressBarValve.TextVisible = true;
-            this.progressBarValve.Value = 23;
+            this.numericUpDown1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.numericUpDown1.Location = new System.Drawing.Point(265, 159);
+            this.numericUpDown1.Margin = new System.Windows.Forms.Padding(8);
+            this.numericUpDown1.Name = "numericUpDown1";
+            this.numericUpDown1.Size = new System.Drawing.Size(114, 26);
+            this.numericUpDown1.TabIndex = 4;
+            this.numericUpDown1.TabStop = false;
+            this.numericUpDown1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // numericUpDown2
             // 
@@ -177,23 +194,6 @@
             this.numericUpDown2.TabIndex = 5;
             this.numericUpDown2.TabStop = false;
             this.numericUpDown2.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            // 
-            // progressBarFrequency
-            // 
-            // 
-            // 
-            // 
-            this.progressBarFrequency.BackgroundStyle.CornerType = DevComponents.DotNetBar.eCornerType.Square;
-            this.progressBarFrequency.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.progressBarFrequency.Enabled = false;
-            this.progressBarFrequency.Location = new System.Drawing.Point(131, 233);
-            this.progressBarFrequency.Name = "progressBarFrequency";
-            this.progressBarFrequency.Size = new System.Drawing.Size(123, 111);
-            this.progressBarFrequency.TabIndex = 27;
-            this.progressBarFrequency.TabStop = false;
-            this.progressBarFrequency.Text = "23%";
-            this.progressBarFrequency.TextVisible = true;
-            this.progressBarFrequency.Value = 23;
             // 
             // Motor
             // 

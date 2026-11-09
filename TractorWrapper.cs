@@ -145,7 +145,7 @@ namespace TractorControl
                     throw null;
                 }
             }
-            public bool SetProportonalValve(int opening)
+            public bool SetProportionalValve(int opening)
             {
                 string msg = "$20," + opening.ToString();
                 string crc = mCRC.GetChecksum(msg.Substring(1));
@@ -379,7 +379,7 @@ namespace TractorControl
             await _semaphore.WaitAsync();
             try
             {
-                var result = await Task.Run(() => tractorApi.SetProportonalValve(opening));
+                var result = await Task.Run(() => tractorApi.SetProportionalValve(opening));
                 return result;
             }
             catch (Exception)

@@ -1,4 +1,5 @@
 ﻿using DevComponents.AdvTree;
+using DevComponents.DotNetBar;
 using System;
 using System.Collections.Generic;
 using System.IO.Ports;
@@ -173,37 +174,68 @@ namespace TractorControl
                     if (readSerialDataConfig.PollData)
                     {
 #if DEBUG
-                        Random rdn = new Random();
-                        int dc = rdn.Next(288, 309);
-                        int current = rdn.Next(1, 18);
+                        //Random rdn = new Random();
+                        //int dc = rdn.Next(288, 309);
+                        //int current = rdn.Next(1, 18);
 
-                        int power = dc * current / 10;
+                        //int power = dc * current / 10;
 
-                        int op = rdn.Next(200 * 10000);
-                        int ot = rdn.Next(120 * 1000);
-                        int mp = rdn.Next(300 * 10000);
-                        int wp = rdn.Next(300 * 10000);
+                        //int op = rdn.Next(200 * 10000);
+                        //int ot = rdn.Next(120 * 1000);
+                        //int mp = rdn.Next(300 * 10000);
+                        //int wp = rdn.Next(300 * 10000);
 
-                        int at = rdn.Next(99 * 1000);
-                        int prop = rdn.Next(4095);
-                        int freq = rdn.Next(50000);
+                        //int at = rdn.Next(99 * 1000);
+                        //int prop = rdn.Next(4095);
+                        //int freq = rdn.Next(50000);
 
-                        int r80 = rdn.Next(2);
-                        string debug = "F=" + freq.ToString() +",";
+                        //int r80 = rdn.Next(2);
+                        //string debug = "F=" + freq.ToString() + ",";
 
-                        debug += "P=" + power.ToString();
-                        debug += "," + "I=" + current.ToString();
-                        debug += "," + "OP=" + op.ToString();
-                        debug += "," + "OT=" + ot.ToString();
-                        debug += "," + "MP=" + mp.ToString();
-                        debug += "," + "WP=" + wp.ToString();
-                        debug += "," + "DC=" + dc.ToString();
-                        debug += "," + "AT=" + at.ToString();
-                        debug += "," + "R80=" + r80.ToString();
-                        debug += "," + "PROP=" + prop.ToString();
+                        ////debug += "P=" + power.ToString();
+                        //debug += "P=E";
+                        //debug += "," + "I=" + current.ToString();
+
+                        //int err = rdn.Next(2);
+                        //if (err > 0)
+                        //{
+                        //    debug += "," + "OP=E";
+                        //}
+                        //else
+                        //{
+                        //    debug += "," + "OP=" + op.ToString();
+                        //}
+                        //debug += "," + "OT=" + ot.ToString();
+                        //debug += "," + "MP=" + mp.ToString();
+
+                        //err = rdn.Next(2);
+                        //if (err > 0)
+                        //{
+                        //    debug += "," + "WP=E";
+                        //}
+                        //else
+                        //{
+                        //    debug += "," + "WP=" + wp.ToString();
+                        //}
+
+                        //debug += "," + "DC=" + dc.ToString();
+                        //debug += "," + "AT=" + at.ToString();
+                        //debug += "," + "R80=" + r80.ToString();
+                        //debug += "," + "PROP=" + prop.ToString();
 
 
-                        //AT=20,OT=15,OP=123,WP=E,MP=120,DC=100,PROP=55,R80=1";
+                        ////AT=20,OT=15,OP=123,WP=E,MP=120,DC=100,PROP=55,R80=1";
+                        
+                        Random naaRnd = new Random();
+                        int crcerror = naaRnd.Next(0, 1000);
+                        int noReply = naaRnd.Next(0, 100);
+                        int total = naaRnd.Next(3000, 10000);
+                        // string debug = "INFO ==> Sensor1 : CRC = %d No reply = %d total = %d\r\n", crcerror, );
+                        string debug = "INFO ==> Sensor1 : CRC = " + crcerror.ToString() + " No reply = " + noReply.ToString() + " total = " + total.ToString();
+
+                        //printf("INFO ==> Sensor2 : CRC = %d No reply = %d total = %d\r\n", ModBusCRCCounter[1], modBus_2_Timeouts, ModBusCounter[1]);
+                        // printf("INFO ==> Yaskawa : CRC = %d No reply = %d total = %d\r\n",
+
                         OnRawMessage?.Invoke(debug);
                         await Task.Delay(3000, token);
 
