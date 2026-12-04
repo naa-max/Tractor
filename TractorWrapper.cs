@@ -113,11 +113,25 @@ namespace TractorControl
                 {
                     if (port == null || !port.IsOpen)
                     {
-                        throw null;
+                        if (!port.IsOpen)
+                        {
+                            Console.WriteLine("Port is closed");
+                            return false;
+                        }
+                        if (port == null)
+                        {
+                            Console.WriteLine("Port not selected");
+                            return false;
+                        }
                     }
                     // Add protocoll message here
                     port.WriteLine(msg);
                     return true;
+                }
+                catch (NullReferenceException ex)
+                {
+                    Console.WriteLine($"Null reference: {ex.Message}");
+                    return false;
                 }
                 catch
                 {

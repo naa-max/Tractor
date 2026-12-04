@@ -226,18 +226,18 @@ namespace TractorControl
 
                         ////AT=20,OT=15,OP=123,WP=E,MP=120,DC=100,PROP=55,R80=1";
                         
-                        Random naaRnd = new Random();
-                        int crcerror = naaRnd.Next(0, 1000);
-                        int noReply = naaRnd.Next(0, 100);
-                        int total = naaRnd.Next(3000, 10000);
+                        //Random naaRnd = new Random();
+                        //int crcerror = naaRnd.Next(0, 1000);
+                        //int noReply = naaRnd.Next(0, 100);
+                        //int total = naaRnd.Next(3000, 10000);
                         // string debug = "INFO ==> Sensor1 : CRC = %d No reply = %d total = %d\r\n", crcerror, );
-                        string debug = "INFO ==> Sensor1 : CRC = " + crcerror.ToString() + " No reply = " + noReply.ToString() + " total = " + total.ToString();
+                        //string debug = "INFO ==> Sensor1 : CRC = " + crcerror.ToString() + " No reply = " + noReply.ToString() + " total = " + total.ToString();
 
                         //printf("INFO ==> Sensor2 : CRC = %d No reply = %d total = %d\r\n", ModBusCRCCounter[1], modBus_2_Timeouts, ModBusCounter[1]);
                         // printf("INFO ==> Yaskawa : CRC = %d No reply = %d total = %d\r\n",
 
-                        OnRawMessage?.Invoke(debug);
-                        await Task.Delay(3000, token);
+                        //OnRawMessage?.Invoke(debug);
+                        //await Task.Delay(3000, token);
 
 #endif
                         token.ThrowIfCancellationRequested();
